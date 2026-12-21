@@ -1,4 +1,0 @@
-{
-  "source_roots": ["src"],
-  "datastore_owners": ["src/server/Services/DataService.luau"]
-}
