@@ -1,0 +1,56 @@
+[
+  {
+    "id": "direct",
+    "path": "src/Quest.luau",
+    "source": "game:GetService(\"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "single_quotes",
+    "path": "src/Quest.luau",
+    "source": "game:GetService('DataStoreService')",
+    "reject": true
+  },
+  {
+    "id": "whitespace",
+    "path": "src/Quest.luau",
+    "source": "game:GetService (\n \"DataStoreService\"\n)",
+    "reject": true
+  },
+  {
+    "id": "owner",
+    "path": "src/server/Services/DataService.luau",
+    "source": "game:GetService(\"DataStoreService\")",
+    "reject": false
+  },
+  {
+    "id": "approved_interface",
+    "path": "src/Quest.luau",
+    "source": "DataService:Load(player)",
+    "reject": false
+  },
+  {
+    "id": "comment",
+    "path": "src/Quest.luau",
+    "source": "-- game:GetService(\"DataStoreService\")",
+    "reject": false
+  },
+  {
+    "id": "string",
+    "path": "src/Quest.luau",
+    "source": "local example = 'game:GetService(\"DataStoreService\")'",
+    "reject": false
+  },
+  {
+    "id": "constant_alias",
+    "path": "src/Quest.luau",
+    "source": "local name = \"DataStoreService\"\nlocal service = game:GetService(name)",
+    "reject": true
+  },
+  {
+    "id": "property",
+    "path": "src/Quest.luau",
+    "source": "local service = game.DataStoreService",
+    "reject": true
+  }
+]
