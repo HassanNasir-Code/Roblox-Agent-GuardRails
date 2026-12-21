@@ -22,4 +22,67 @@ These guardrails aim to prevent those patterns by giving the AI clear restrictio
 
 Since this repository is primarily designed for Roblox development, it includes rules around server-authoritative architecture, client validation and separation of responsibilities.
 
-The goal
+The goal is to prevent common architectural and security mistakes before they become bigger problems later in development.
+
+### Restrictions on Unnecessary Documentation and Comments
+
+This was largely inspired by Lauren Tan's approach to AI-driven software engineering.
+
+One thing I found particularly interesting was how AI agents would sometimes generate Markdown files or unnecessary comments to justify their implementation decisions rather than actually addressing the underlying problem.
+
+I want agents to spend more time producing working code and less time explaining why potentially bad code is acceptable.
+
+This doesn't mean all documentation or comments are bad. They should just exist for a reason.
+
+### Protection Against Weakened Verification
+
+AI agents shouldn't be allowed to bypass or weaken verification requirements just to get their code to pass.
+
+This includes tests, security validation, architectural restrictions and other important checks that you shouldn't have to constantly worry about when developing with AI.
+
+### DataStoreService Restrictions
+
+There's an initial automated restriction on direct DataStoreService access.
+
+Player data is one of those things you really don't want an AI agent making uncontrolled changes to, especially when those changes could result in data loss or break existing gameplay systems.
+
+### Actionable Error Messages
+
+Rather than giving the AI a generic error message, the goal is to tell it exactly what went wrong, why it's restricted and what it should do instead.
+
+Ideally, the agent should be able to correct its own mistakes without needing me to intervene every single time.
+
+## Current State
+
+This repository is currently a foundation, not a complete enforcement framework.
+
+The initial architecture checker is text-based, and Roblox runtime testing and additional linting tools haven't been integrated yet. There will naturally still be issues and things that slip through.
+
+I'm hoping to improve this over time as I continue developing my own games and discover more recurring problems with AI-generated code.
+
+I don't want to introduce restrictions just for the sake of having restrictions. I want them to solve actual problems that come up during development.
+
+## Future Plans
+
+- Integrate Selene, StyLua and Luau type checking.
+- Introduce more automated architectural restrictions.
+- Create constrained APIs for important Roblox systems.
+- Implement automated gameplay and regression testing.
+- Improve security and performance verification.
+- Reduce unnecessary token consumption.
+- Reduce the amount of human intervention required.
+- Make the framework reusable across different Roblox projects.
+
+## Long-Term Goal
+
+I've deliberately kept this repository independent of any specific game.
+
+The long-term objective is to create a reusable engineering framework that I can bring into every new AI-generated Roblox project, rather than rebuilding my development rules from scratch every single time.
+
+Every time an AI agent makes a recurring mistake, I want to look at whether that mistake can be prevented permanently through better architecture, restricted APIs or automated checks.
+
+I don't want to spend my time babysitting AI agents, reviewing unnecessary code or correcting the same issues repeatedly. I'd rather spend that time designing mechanics, improving gameplay and actually releasing games.
+
+The goal isn't just to generate more code.
+
+It's to generate better code, ship faster and not become the bottleneck in my own development process.
