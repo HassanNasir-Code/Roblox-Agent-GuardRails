@@ -1,0 +1,11 @@
+{
+  "source_roots": ["src"],
+  "service_owners": {
+    "DataStoreService": ["src/server/Services/DataService.luau"],
+    "MarketplaceService": ["src/server/Services/PurchaseService.luau"],
+    "InsertService": []
+  },
+  "remote_owners": ["src/server/Remotes.luau"],
+  "module_loaders": [],
+  "protected": [".claude", ".cursor", ".github", ".gitmodules", "benchmarks", "guardrails.json", "scripts", "tests"]
+}
