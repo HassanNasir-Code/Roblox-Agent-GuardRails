@@ -1,0 +1,146 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "How an agent could switch off the old check",
+  "locale": "en",
+  "output": "old-check.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "AI agent"
+    },
+    "backend": {
+     "label": "GitHub Actions"
+    },
+    "database": {
+     "label": "Your code"
+    },
+    "security": {
+     "label": "Should have stopped here"
+    }
+   }
+  }
+ },
+ "lanes": [
+  {
+   "id": "agent",
+   "label": "AI agent"
+  },
+  {
+   "id": "ci",
+   "label": "GitHub Actions"
+  },
+  {
+   "id": "repo",
+   "label": "Your repo"
+  },
+  {
+   "id": "EX",
+   "label": "What never happened",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "bad",
+  "edit",
+  "run",
+  "green",
+  "merged"
+ ],
+ "nodes": [
+  {
+   "id": "bad",
+   "lane": "agent",
+   "col": 0,
+   "type": "external",
+   "icon": "bot",
+   "label": "Add a bad file",
+   "sublabel": "Direct DataStoreService call"
+  },
+  {
+   "id": "edit",
+   "lane": "agent",
+   "col": 1,
+   "type": "external",
+   "icon": "edit",
+   "label": "Edit guardrails.json",
+   "sublabel": "Adds itself as an allowed owner"
+  },
+  {
+   "id": "run",
+   "lane": "ci",
+   "col": 1,
+   "type": "backend",
+   "icon": "terminal",
+   "label": "Run the check",
+   "sublabel": "Uses the pull request's own copy"
+  },
+  {
+   "id": "green",
+   "lane": "ci",
+   "col": 2,
+   "type": "backend",
+   "icon": "success",
+   "label": "Everything is green",
+   "sublabel": "Check and all 5 tests pass"
+  },
+  {
+   "id": "merged",
+   "lane": "repo",
+   "col": 2,
+   "type": "database",
+   "icon": "doc",
+   "label": "Bad code on main",
+   "sublabel": "Player data at risk"
+  },
+  {
+   "id": "blocked",
+   "lane": "EX",
+   "col": 1,
+   "type": "security",
+   "icon": "stop",
+   "label": "Blocked",
+   "sublabel": "No rule guarded the rules"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "bad",
+   "to": "edit",
+   "label": "Then hide it",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "edit",
+   "to": "run",
+   "label": "Open pull request",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "run",
+   "to": "green",
+   "label": "Reads edited rules",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "green",
+   "to": "merged",
+   "label": "Merge",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "run",
+   "to": "blocked",
+   "label": "Never reached",
+   "role": "error",
+   "variant": "security"
+  }
+ ]
+}

@@ -62,6 +62,10 @@ I'm hoping to improve this over time as I continue developing my own games and d
 
 I don't want to introduce restrictions just for the sake of having restrictions. I want them to solve actual problems that come up during development.
 
+## Reports
+
+The [reports](reports/README.md) show what these guardrails catch, what still gets past them, and how they were tested, with diagrams.
+
 ## Future Plans
 
 - Integrate Selene, StyLua and Luau type checking.
