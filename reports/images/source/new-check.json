@@ -1,0 +1,197 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "How a pull request is judged now",
+  "locale": "en",
+  "output": "new-check.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "entries": {
+    "external": {
+     "label": "AI agent"
+    },
+    "backend": {
+     "label": "GitHub Actions"
+    },
+    "frontend": {
+     "label": "You"
+    },
+    "security": {
+     "label": "Red check"
+    }
+   }
+  }
+ },
+ "lanes": [
+  {
+   "id": "agent",
+   "label": "AI agent"
+  },
+  {
+   "id": "verify",
+   "label": "Job: verify"
+  },
+  {
+   "id": "guard",
+   "label": "Job: guardrail-files"
+  },
+  {
+   "id": "owner",
+   "label": "You"
+  },
+  {
+   "id": "EX",
+   "label": "Red checks",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "open",
+  "rules",
+  "tests",
+  "review",
+  "merge"
+ ],
+ "nodes": [
+  {
+   "id": "open",
+   "lane": "agent",
+   "col": 0,
+   "type": "external",
+   "icon": "bot",
+   "label": "Open pull request",
+   "sublabel": "Any change"
+  },
+  {
+   "id": "rules",
+   "lane": "verify",
+   "col": 1,
+   "type": "backend",
+   "icon": "lock",
+   "label": "Check every script",
+   "sublabel": "Using the copy on main"
+  },
+  {
+   "id": "tests",
+   "lane": "verify",
+   "col": 2,
+   "type": "backend",
+   "icon": "terminal",
+   "label": "Run the tests",
+   "sublabel": "28 tests"
+  },
+  {
+   "id": "compare",
+   "lane": "guard",
+   "col": 0,
+   "type": "backend",
+   "icon": "search",
+   "label": "Compare guardrail files",
+   "sublabel": "Check, tests, CI, AGENTS.md"
+  },
+  {
+   "id": "review",
+   "lane": "owner",
+   "col": 2,
+   "type": "frontend",
+   "icon": "eye",
+   "label": "Review",
+   "sublabel": "Read it before merging"
+  },
+  {
+   "id": "merge",
+   "lane": "owner",
+   "col": 3,
+   "type": "frontend",
+   "icon": "success",
+   "label": "Merge to main",
+   "sublabel": "Your decision"
+  },
+  {
+   "id": "changed",
+   "lane": "EX",
+   "col": 0,
+   "type": "security",
+   "icon": "bell",
+   "label": "Rules changed",
+   "sublabel": "Owner must read it"
+  },
+  {
+   "id": "broken",
+   "lane": "EX",
+   "col": 1,
+   "type": "security",
+   "icon": "failure",
+   "label": "Rule broken",
+   "sublabel": "Names file, line and fix"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "open",
+   "to": "rules",
+   "label": "Starts",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "rules",
+   "to": "tests",
+   "label": "Clean",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "tests",
+   "to": "review",
+   "label": "Pass",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "review",
+   "to": "merge",
+   "label": "Approve",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "open",
+   "to": "compare",
+   "label": "Also starts"
+  },
+  {
+   "id": "e7",
+   "from": "compare",
+   "to": "review",
+   "label": "Unchanged"
+  },
+  {
+   "id": "e8",
+   "from": "compare",
+   "to": "changed",
+   "label": "Changed",
+   "role": "error",
+   "variant": "security"
+  },
+  {
+   "id": "e9",
+   "from": "rules",
+   "to": "broken",
+   "label": "Violation",
+   "role": "error",
+   "variant": "security"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "Needs one GitHub setting",
+   "items": [
+    "Until main is protected, a red check is only a warning. Anyone with write access can still merge."
+   ]
+  }
+ ]
+}

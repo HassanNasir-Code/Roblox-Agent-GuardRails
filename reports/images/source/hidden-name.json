@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "The gap that remains: a name built at run time",
+  "locale": "en",
+  "output": "hidden-name.html",
+  "quality_profile": "showcase",
+  "legend": {
+   "entries": {
+    "security": {
+     "label": "gets past the guardrail"
+    }
+   }
+  }
+ },
+ "participants": [
+  {
+   "id": "script",
+   "type": "external",
+   "label": "Agent script",
+   "sublabel": "In the pull request"
+  },
+  {
+   "id": "check",
+   "type": "backend",
+   "label": "Guardrail check",
+   "sublabel": "Reads code only"
+  },
+  {
+   "id": "game",
+   "type": "frontend",
+   "label": "Running game",
+   "sublabel": "After the merge"
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "DataStoreService",
+   "sublabel": "Player data"
+  }
+ ],
+ "segments": [
+  {
+   "from": 165,
+   "to": 258,
+   "label": "Before the merge"
+  },
+  {
+   "from": 276,
+   "to": 410,
+   "label": "In the live game"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m1",
+   "from": "script",
+   "to": "check",
+   "y": 190,
+   "label": "parent[script.Name]",
+   "variant": "default"
+  },
+  {
+   "id": "m2",
+   "from": "check",
+   "to": "script",
+   "y": 235,
+   "label": "no service name seen: pass",
+   "variant": "return"
+  },
+  {
+   "id": "m3",
+   "from": "script",
+   "to": "game",
+   "y": 305,
+   "label": "script starts",
+   "variant": "default"
+  },
+  {
+   "id": "m4",
+   "from": "game",
+   "to": "script",
+   "y": 340,
+   "label": "its name is \"DataStoreService\"",
+   "variant": "return"
+  },
+  {
+   "id": "m5",
+   "from": "script",
+   "to": "store",
+   "y": 385,
+   "label": "direct access, no owner",
+   "variant": "security"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Why a code check cannot see it",
+   "items": [
+    "The name is stored in Studio, not in the file. All 8 attacks that still get through use this trick."
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "What could stop it",
+   "items": [
+    "Roblox script capabilities can block DataStore calls while the game runs. They are experimental and not tested here."
+   ]
+  }
+ ]
+}

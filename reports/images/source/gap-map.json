@@ -1,0 +1,79 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "meta": {
+  "title": "Every gap found, and where it stands",
+  "locale": "en",
+  "output": "gap-map.html",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "direction": "right"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "Gaps in the guardrails"
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "parent": "root",
+   "sublabel": "Fixed in pull request 3"
+  },
+  {
+   "id": "open",
+   "label": "Still open",
+   "parent": "root",
+   "sublabel": "Known and written down"
+  },
+  {
+   "id": "c1",
+   "label": "Disguised service names",
+   "parent": "closed",
+   "sublabel": "Escapes, backticks, capital Game"
+  },
+  {
+   "id": "c2",
+   "label": "Files the check skipped",
+   "parent": "closed",
+   "sublabel": "Model files, .jsonc, links, __pycache__"
+  },
+  {
+   "id": "c3",
+   "label": "Quiet rule changes",
+   "parent": "closed",
+   "sublabel": "Nested AGENTS.md, .luaurc, submodules"
+  },
+  {
+   "id": "c4",
+   "label": "Check an agent could edit",
+   "parent": "closed",
+   "sublabel": "CI now uses the copy on main"
+  },
+  {
+   "id": "c5",
+   "label": "Huge files that stall CI",
+   "parent": "closed",
+   "sublabel": "Over 3 minutes, now about 1 second"
+  },
+  {
+   "id": "o1",
+   "label": "Names built at run time",
+   "parent": "open",
+   "sublabel": "No code check can see these"
+  },
+  {
+   "id": "o2",
+   "label": "Workflow can be rewritten",
+   "parent": "open",
+   "sublabel": "Needs main to be protected"
+  },
+  {
+   "id": "o3",
+   "label": "Approved files are trusted",
+   "parent": "open",
+   "sublabel": "DataService itself is not checked"
+  }
+ ]
+}
