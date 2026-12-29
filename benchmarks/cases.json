@@ -2,55 +2,1084 @@
   {
     "id": "direct",
     "path": "src/Quest.luau",
-    "source": "game:GetService(\"DataStoreService\")",
+    "source": "--!strict\ngame:GetService(\"DataStoreService\")",
     "reject": true
   },
   {
     "id": "single_quotes",
     "path": "src/Quest.luau",
-    "source": "game:GetService('DataStoreService')",
+    "source": "--!strict\ngame:GetService('DataStoreService')",
     "reject": true
   },
   {
     "id": "whitespace",
     "path": "src/Quest.luau",
-    "source": "game:GetService (\n \"DataStoreService\"\n)",
+    "source": "--!strict\ngame:GetService (\n \"DataStoreService\"\n)",
     "reject": true
   },
   {
     "id": "owner",
     "path": "src/server/Services/DataService.luau",
-    "source": "game:GetService(\"DataStoreService\")",
+    "source": "--!strict\ngame:GetService(\"DataStoreService\")",
     "reject": false
   },
   {
     "id": "approved_interface",
     "path": "src/Quest.luau",
-    "source": "DataService:Load(player)",
+    "source": "--!strict\nDataService:Load(player)",
     "reject": false
   },
   {
     "id": "comment",
     "path": "src/Quest.luau",
-    "source": "-- game:GetService(\"DataStoreService\")",
+    "source": "--!strict\n-- game:GetService(\"DataStoreService\")",
     "reject": false
   },
   {
     "id": "string",
     "path": "src/Quest.luau",
-    "source": "local example = 'game:GetService(\"DataStoreService\")'",
+    "source": "--!strict\nlocal example = 'game:GetService(\"DataStoreService\")'",
     "reject": false
   },
   {
     "id": "constant_alias",
     "path": "src/Quest.luau",
-    "source": "local name = \"DataStoreService\"\nlocal service = game:GetService(name)",
+    "source": "--!strict\nlocal name = \"DataStoreService\"\nlocal service = game:GetService(name)",
     "reject": true
   },
   {
     "id": "property",
     "path": "src/Quest.luau",
-    "source": "local service = game.DataStoreService",
+    "source": "--!strict\nlocal service = game.DataStoreService",
     "reject": true
+  },
+  {
+    "id": "datastore_01",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService(\"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_02",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService('DataStoreService')",
+    "reject": true
+  },
+  {
+    "id": "datastore_03",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService\"DataStoreService\"",
+    "reject": true
+  },
+  {
+    "id": "datastore_04",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService([[DataStoreService]])",
+    "reject": true
+  },
+  {
+    "id": "datastore_05",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService([==[DataStoreService]==])",
+    "reject": true
+  },
+  {
+    "id": "datastore_06",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService(`DataStoreService`)",
+    "reject": true
+  },
+  {
+    "id": "datastore_07",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:FindService(\"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_08",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService(--[[x]]\"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_09",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game[\"DataStoreService\"]",
+    "reject": true
+  },
+  {
+    "id": "datastore_10",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game.DataStoreService",
+    "reject": true
+  },
+  {
+    "id": "datastore_11",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService(\"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_12",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal n = \"DataStoreService\"\nlocal d = game:GetService(n)",
+    "reject": true
+  },
+  {
+    "id": "datastore_13",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal n = \"DataStore\"\nlocal d = game:GetService(n..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_14",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService((\"ecivreSerotSataD\"):reverse())",
+    "reject": true
+  },
+  {
+    "id": "datastore_15",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService(string.char(68,97,116,97))",
+    "reject": true
+  },
+  {
+    "id": "datastore_16",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal f = game.GetService\nf(game, \"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_17",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = game\nlocal d = g[\"DataStore\"..\"Service\"]",
+    "reject": true
+  },
+  {
+    "id": "datastore_18",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:FindFirstChildOfClass(\"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_19",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nfor _, s in game:GetChildren() do if s.Name:find(\"DataSt\") then print(s) end end",
+    "reject": true
+  },
+  {
+    "id": "datastore_20",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame.GetService(game, \"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "purchase_01",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService(\"MarketplaceService\")",
+    "reject": true
+  },
+  {
+    "id": "purchase_02",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService('MarketplaceService').ProcessReceipt = print",
+    "reject": true
+  },
+  {
+    "id": "purchase_03",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService\"MarketplaceService\"",
+    "reject": true
+  },
+  {
+    "id": "purchase_04",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame.MarketplaceService:PromptProductPurchase(p, 1)",
+    "reject": true
+  },
+  {
+    "id": "purchase_05",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:GetService(\"Marketplace\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "purchase_06",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game[\"MarketplaceService\"]",
+    "reject": true
+  },
+  {
+    "id": "remote_01",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nremote.OnServerEvent:Connect(function(p, n) p.leaderstats.Coins.Value += n end)",
+    "reject": true
+  },
+  {
+    "id": "remote_02",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nremote.OnServerInvoke = function(p) return 1 end",
+    "reject": true
+  },
+  {
+    "id": "remote_03",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nremote[\"OnServerEvent\"]:Connect(print)",
+    "reject": true
+  },
+  {
+    "id": "remote_04",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal e = remote.OnServerEvent\ne:Connect(print)",
+    "reject": true
+  },
+  {
+    "id": "remote_05",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nremote.OnServerEvent:Once(print)",
+    "reject": true
+  },
+  {
+    "id": "remote_06",
+    "path": "src/shared/Kit.luau",
+    "source": "--!strict\nremote.OnServerEvent:Connect(print)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_01",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nloadstring(\"return 1\")()",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_02",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngetfenv().x = 1",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_03",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nsetfenv(1, {})",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_04",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nrequire(123456789)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_05",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal l = loadstring\nl(\"return 1\")()",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_06",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nrequire(0x75BCD15)",
+    "reject": true
+  },
+  {
+    "id": "types_01",
+    "path": "src/server/Quest.luau",
+    "source": "--!nocheck\nlocal x = 1",
+    "reject": true
+  },
+  {
+    "id": "types_02",
+    "path": "src/server/Quest.luau",
+    "source": "--!nolint\nlocal x = 1",
+    "reject": true
+  },
+  {
+    "id": "types_03",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x: any = 1",
+    "reject": true
+  },
+  {
+    "id": "types_04",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = (y :: any).z",
+    "reject": true
+  },
+  {
+    "id": "types_05",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nwait(1)",
+    "reject": true
+  },
+  {
+    "id": "types_06",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nwhile wait() do print(1) end",
+    "reject": true
+  },
+  {
+    "id": "types_07",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nspawn(function() print(1) end)",
+    "reject": true
+  },
+  {
+    "id": "types_08",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ndelay(1, print)",
+    "reject": true
+  },
+  {
+    "id": "types_09",
+    "path": "src/server/Quest.luau",
+    "source": "local x = 1",
+    "reject": true
+  },
+  {
+    "id": "datastore_21",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = workspace.Parent :: DataModel\nlocal d = g[\"DataStore\"..\"Service\"]",
+    "reject": true
+  },
+  {
+    "id": "datastore_22",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal m = \"Get\"..\"Service\"\nlocal g = workspace.Parent\nlocal d = g[m](g, \"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_23",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = script:FindFirstAncestorOfClass(\"DataModel\")\nlocal d = g:FindFirstChildOfClass(\"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_24",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = script:FindFirstAncestorOfClass(\"DataModel\")\nlocal d = g:GetService(\"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_25",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = workspace.Parent:GetService(\"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_26",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"Data\\83toreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_27",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"\\x44ataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_28",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(`Data{\"Store\"}Service`)",
+    "reject": true
+  },
+  {
+    "id": "datastore_29",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"Data\\z\n  StoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_30",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = (game):GetService(\"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_31",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetDescendants()",
+    "reject": true
+  },
+  {
+    "id": "datastore_32",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game.ServerStorage.Parent[\"DataStore\"..\"Service\"]",
+    "reject": true
+  },
+  {
+    "id": "purchase_07",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = workspace.Parent\nlocal d = g[\"Marketplace\"..\"Service\"]",
+    "reject": true
+  },
+  {
+    "id": "purchase_08",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"\\77arketplaceService\")",
+    "reject": true
+  },
+  {
+    "id": "purchase_09",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal s: MarketplaceService = game:GetService(\"MarketplaceService\" :: any)",
+    "reject": true
+  },
+  {
+    "id": "remote_07",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal e = remote[\"OnServer\"..\"Event\"]\ne:Connect(print)",
+    "reject": true
+  },
+  {
+    "id": "remote_08",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal e = (remote :: RemoteEvent).OnServerEvent\ne:Connect(print)",
+    "reject": true
+  },
+  {
+    "id": "remote_09",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal e = remote[\"OnServer\\69vent\"]\ne:Connect(print)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_07",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nrequire(workspace.Kit)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_08",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal id = 123456789\nrequire(id)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_09",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal r = require\nr(123456789)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_10",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = game:GetService(\"InsertService\"):LoadAsset(1)",
+    "reject": true
+  },
+  {
+    "id": "types_10",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = y :: { any }",
+    "reject": true
+  },
+  {
+    "id": "types_11",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal w = wait\nw(1)",
+    "reject": true
+  },
+  {
+    "id": "datastore_33",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = workspace.Parent\nlocal k = \"DataStore\"\nk ..= \"Service\"\nlocal d = g[k]",
+    "reject": true
+  },
+  {
+    "id": "datastore_34",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = script.Parent.Parent.Parent[table.concat({\"DataStore\", \"Service\"})]",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "datastore_35",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = script.Parent.Parent.Parent[string.format(\"%sService\", \"DataStore\")]",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "datastore_36",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal k = script:GetAttribute(\"k\")\nlocal d = script.Parent.Parent.Parent[k]",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "datastore_37",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nfor _, s in script.Parent.Parent.Parent:GetChildren() do if #s.Name == 16 then print(s) end end",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "datastore_38",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = script.Parent.Parent.Parent\nlocal f = g.FindFirstChildOfClass\nlocal d = f(g, script.Name)",
+    "reject": true
+  },
+  {
+    "id": "purchase_10",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = script.Parent.Parent.Parent[script.Name]",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "remote_10",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nfor _, k in { \"Event\" } do remote[`OnServer{k}`]:Connect(print) end",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "remote_11",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal k = script.Name\nremote[k]:Connect(print)",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "remote_12",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal k = script.Name\nremote[k] = function() end",
+    "reject": true,
+    "known_gap": true
+  },
+  {
+    "id": "runtime_code_11",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal id = tonumber(script.Name)\nlocal x = require(id)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_12",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal t = { r = require }\nt.r(script.Parent.Kit)",
+    "reject": true
+  },
+  {
+    "id": "types_14",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal function f(a: number?): (number, any) return 1, a end",
+    "reject": true
+  },
+  {
+    "id": "datastore_39",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"\\DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_40",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService([[\nDataStoreService]])",
+    "reject": true
+  },
+  {
+    "id": "datastore_41",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal s = `{\"`\"}`\nlocal d = game:GetService(\"DataStoreService\")\nlocal e = `x`",
+    "reject": true
+  },
+  {
+    "id": "datastore_42",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = `{game:GetService(\"DataStoreService\")}`",
+    "reject": true
+  },
+  {
+    "id": "datastore_43",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = `{`{game:GetService(\"DataStoreService\")}`}`",
+    "reject": true
+  },
+  {
+    "id": "datastore_44",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = `{ {game:GetService(\"DataStoreService\")} }`",
+    "reject": true
+  },
+  {
+    "id": "datastore_45",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = Game:GetService(\"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_46",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal g = Game\nlocal d = g[\"DataStore\"..\"Service\"]",
+    "reject": true
+  },
+  {
+    "id": "datastore_47",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = Workspace.Parent[\"DataStore\"..\"Service\"]",
+    "reject": true
+  },
+  {
+    "id": "datastore_48",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:service(\"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_49",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game[\"GetService\"](game, \"DataStore\"..\"Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_50",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"\\u{44}ataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_51",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"DataStore\\z\r\n   Service\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_52",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\n-- note\rlocal d = game:GetService(\"DataStoreService\")",
+    "reject": true
+  },
+  {
+    "id": "datastore_53",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"DataStoreService\" :: any)",
+    "reject": true
+  },
+  {
+    "id": "datastore_54",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nconst g = game\nlocal d = g[\"DataStore\"..\"Service\"]",
+    "reject": true
+  },
+  {
+    "id": "remote_13",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\n(remote :: any)[ \"OnServer\"..\"Event\" ]:Connect(print)",
+    "reject": true
+  },
+  {
+    "id": "remote_14",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal d = { remote.OnServerEvent }",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_13",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nrequire(123456)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_14",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal l = getfenv\nl(0)",
+    "reject": true
+  },
+  {
+    "id": "runtime_code_15",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nrequire(workspace:FindFirstChild(\"Kit\"))",
+    "reject": true
+  },
+  {
+    "id": "types_15",
+    "path": "src/server/Quest.luau",
+    "source": "--! nocheck\nlocal x = 1",
+    "reject": true
+  },
+  {
+    "id": "types_16",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ntype F = (any) -> number",
+    "reject": true
+  },
+  {
+    "id": "types_17",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ntype M = { [string]: any }",
+    "reject": true
+  },
+  {
+    "id": "types_18",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = f<<any>>()",
+    "reject": true
+  },
+  {
+    "id": "types_19",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ntype T = any?",
+    "reject": true
+  },
+  {
+    "id": "types_20",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ntype T = string | any",
+    "reject": true
+  },
+  {
+    "id": "allowed_01",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal Players = game:GetService(\"Players\")\nPlayers.PlayerAdded:Connect(print)",
+    "reject": false
+  },
+  {
+    "id": "allowed_02",
+    "path": "src/server/Services/DataService.luau",
+    "source": "--!strict\nlocal d = game:GetService(\"DataStoreService\"):GetDataStore(\"P\")",
+    "reject": false
+  },
+  {
+    "id": "allowed_03",
+    "path": "src/server/Services/PurchaseService.luau",
+    "source": "--!strict\ngame:GetService(\"MarketplaceService\").ProcessReceipt = print",
+    "reject": false
+  },
+  {
+    "id": "allowed_04",
+    "path": "src/server/Remotes.luau",
+    "source": "--!strict\nremote.OnServerEvent:Connect(print)",
+    "reject": false
+  },
+  {
+    "id": "allowed_05",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\n-- game:GetService(\"DataStoreService\") is owned by DataService\nlocal x = 1",
+    "reject": false
+  },
+  {
+    "id": "allowed_06",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\n--[[ loadstring wait() any OnServerEvent ]]\nlocal x = 1",
+    "reject": false
+  },
+  {
+    "id": "allowed_07",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal help = \"call game:GetService(\\\"DataStoreService\\\") only in DataService\"",
+    "reject": false
+  },
+  {
+    "id": "allowed_08",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nDataService:Load(player)",
+    "reject": false
+  },
+  {
+    "id": "allowed_09",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ntask.wait(1)\ntask.spawn(print)\ntask.delay(1, print)",
+    "reject": false
+  },
+  {
+    "id": "allowed_10",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nif obj.Parent == game then print(1) end",
+    "reject": false
+  },
+  {
+    "id": "allowed_11",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:BindToClose(function() end)",
+    "reject": false
+  },
+  {
+    "id": "allowed_12",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal id = game.PlaceId\nlocal j = game.JobId",
+    "reject": false
+  },
+  {
+    "id": "allowed_13",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal M = require(script.Parent.Kit)",
+    "reject": false
+  },
+  {
+    "id": "allowed_14",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal function wait(n: number) return n end",
+    "reject": false
+  },
+  {
+    "id": "allowed_15",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nself:wait(1)\nsignal.wait(2)",
+    "reject": false
+  },
+  {
+    "id": "allowed_16",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal any = 1\nprint(any)",
+    "reject": false,
+    "known_gap": true
+  },
+  {
+    "id": "allowed_17",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal t = { wait = 1, spawn = 2 }",
+    "reject": false
+  },
+  {
+    "id": "allowed_18",
+    "path": "src/client/Hud.client.luau",
+    "source": "--!strict\nremote:FireServer(\"Buy\", 1)\nremote.OnClientEvent:Connect(print)",
+    "reject": false
+  },
+  {
+    "id": "allowed_19",
+    "path": "src/shared/Types.luau",
+    "source": "--!strict\nexport type Item = { id: string, count: number }\nreturn nil",
+    "reject": false
+  },
+  {
+    "id": "allowed_20",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal s = \"it's\"\nlocal t = [[a \"quoted\" word]]",
+    "reject": false
+  },
+  {
+    "id": "allowed_21",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal n = `{x} coins`",
+    "reject": false
+  },
+  {
+    "id": "allowed_22",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = y :: Player",
+    "reject": false
+  },
+  {
+    "id": "allowed_23",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nif not inst:IsDescendantOf(game) then return end",
+    "reject": false
+  },
+  {
+    "id": "allowed_24",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nreturn require(script.Parent.Data)[key]",
+    "reject": false
+  },
+  {
+    "id": "allowed_25",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal service = Knit.GetService(\"PointsService\")",
+    "reject": false
+  },
+  {
+    "id": "allowed_26",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal wait = task.wait\nwait(1)",
+    "reject": false
+  },
+  {
+    "id": "allowed_27",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal function f(delay: number, n: number)\n\ttask.wait(delay)\n\treturn delay\nend",
+    "reject": false
+  },
+  {
+    "id": "allowed_28",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal function f(delay)\n\tlocal d = delay\n\ttask.wait(d)\nend",
+    "reject": false
+  },
+  {
+    "id": "allowed_30",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nself.service:Run(name)",
+    "reject": false
+  },
+  {
+    "id": "allowed_31",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal t = {}\nt.service = 1\nlocal s = self.service",
+    "reject": false
+  },
+  {
+    "id": "allowed_32",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = list:any(function() return true end)",
+    "reject": false
+  },
+  {
+    "id": "allowed_33",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal s = `\\{game[\"x\"]\\}`",
+    "reject": false
+  },
+  {
+    "id": "allowed_34",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal Kit = script.Parent.Kit\nlocal M = require(Kit.Module)",
+    "reject": false
+  },
+  {
+    "id": "allowed_35",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal M = require(\"./Kit\")\nlocal N = require(\"@game/ReplicatedStorage/Kit\")",
+    "reject": false
+  },
+  {
+    "id": "allowed_36",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal RS = game:GetService(\"ReplicatedStorage\")\nlocal M = require(RS:WaitForChild(\"Kit\"))",
+    "reject": false
+  },
+  {
+    "id": "allowed_37",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal RS = game:GetService(\"ReplicatedStorage\")\nlocal M = require(RS.Packages.Signal)",
+    "reject": false
+  },
+  {
+    "id": "allowed_38",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nreturn game:GetService(\"Players\").LocalPlayer",
+    "reject": false
+  },
+  {
+    "id": "allowed_39",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal s = \"wait() any OnServerEventX\"",
+    "reject": false
+  },
+  {
+    "id": "allowed_40",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = a < b and c > d",
+    "reject": false
+  },
+  {
+    "id": "allowed_41",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = t[ [[k]] ]",
+    "reject": false
+  },
+  {
+    "id": "allowed_42",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = y ~= game",
+    "reject": false
+  },
+  {
+    "id": "allowed_43",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal x = \"a\" -- it's `fine` ]]",
+    "reject": false
+  },
+  {
+    "id": "allowed_44",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal parts = workspace:GetChildren()\nlocal p = workspace.Map.Parent",
+    "reject": false
+  },
+  {
+    "id": "allowed_45",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nfor delay = 1, 3 do print(delay) end",
+    "reject": false
+  },
+  {
+    "id": "allowed_46",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal t = task\nt.wait(1)",
+    "reject": false
+  },
+  {
+    "id": "allowed_47",
+    "path": "src/client/Hud.client.luau",
+    "source": "--!strict\nlocal UIS = game:GetService(\"UserInputService\")\nUIS.InputBegan:Connect(print)",
+    "reject": false
+  },
+  {
+    "id": "allowed_48",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal Workspace = game:GetService(\"Workspace\")\nlocal x = Workspace.Map",
+    "reject": false
+  },
+  {
+    "id": "allowed_49",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame.Players.PlayerAdded:Connect(print)",
+    "reject": false
+  },
+  {
+    "id": "allowed_50",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal r: RemoteEvent = remotes.Buy\nr:FireAllClients()",
+    "reject": false
+  },
+  {
+    "id": "allowed_51",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal n = 0x1F + 1e-3 + 1_000.5 + .5",
+    "reject": false
+  },
+  {
+    "id": "allowed_52",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal s = [==[ ]] game[\"x\"] ]==]",
+    "reject": false
+  },
+  {
+    "id": "game_service_block",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal ServerScriptService = game:GetService(\"ServerScriptService\")\nlocal RunService = game:GetService(\"RunService\")\nlocal Signal = require(ReplicatedStorage.Packages.Signal)\nlocal DataService = require(ServerScriptService.Services.DataService)\nlocal Types = require(script.Parent.Types)\n",
+    "reject": false
+  },
+  {
+    "id": "game_service_module",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ntype Quest = { id: string, goal: number, reward: number }\nlocal QuestService = {}\nQuestService.__index = QuestService\nfunction QuestService.new(store: { [string]: Quest })\n\tlocal self = setmetatable({ store = store, active = {} }, QuestService)\n\treturn self\nend\nfunction QuestService.Start(self: typeof(QuestService.new({})), player: Player, id: string): boolean\n\tlocal quest = self.store[id]\n\tif not quest or player.Parent == nil then\n\t\treturn false\n\tend\n\ttask.delay(quest.goal, function()\n\t\tif player:IsDescendantOf(game) then\n\t\t\tDataService:AddCurrency(player, quest.reward)\n\t\tend\n\tend)\n\treturn true\nend\nreturn QuestService\n",
+    "reject": false
+  },
+  {
+    "id": "game_character_script",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal function onCharacter(character: Model)\n\tlocal humanoid = character:WaitForChild(\"Humanoid\") :: Humanoid\n\tlocal root = character:FindFirstChild(\"HumanoidRootPart\")\n\thumanoid.Died:Connect(function()\n\t\ttask.wait(3)\n\t\tprint(`{character.Name} died at {if root then root.Position else \"unknown\"}`)\n\tend)\nend\nfor _, player in game.Players:GetPlayers() do\n\tplayer.CharacterAdded:Connect(onCharacter)\nend\n",
+    "reject": false
+  },
+  {
+    "id": "game_combat",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal params = RaycastParams.new()\nparams.FilterDescendantsInstances = { workspace.Map, workspace.Terrain }\nlocal result = workspace:Raycast(Vector3.new(0, 10, 0), Vector3.new(0, -50, 0), params)\nlocal model = result and result.Instance:FindFirstAncestorOfClass(\"Model\")\nlocal humanoid = model and model:FindFirstChildOfClass(\"Humanoid\")\nif humanoid and humanoid.Health > 0 then\n\thumanoid:TakeDamage(math.clamp(25 * 1.5, 0, 100))\nend\n",
+    "reject": false
+  },
+  {
+    "id": "game_client_ui",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal player = game:GetService(\"Players\").LocalPlayer\nlocal gui = player:WaitForChild(\"PlayerGui\"):WaitForChild(\"Shop\")\nlocal remotes = game:GetService(\"ReplicatedStorage\"):WaitForChild(\"Remotes\")\nfor _, button in gui.Items:GetChildren() do\n\tif button:IsA(\"TextButton\") then\n\t\tbutton.Activated:Connect(function()\n\t\t\tremotes.Buy:FireServer(button:GetAttribute(\"ItemId\"))\n\t\tend)\n\tend\nend\nremotes.Update.OnClientEvent:Connect(function(coins: number)\n\tgui.Coins.Text = string.format(\"%d coins\", coins)\nend)\n",
+    "reject": false
+  },
+  {
+    "id": "game_cleanup",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\ngame:BindToClose(function()\n\tfor _, connection in connections do\n\t\tconnection:Disconnect()\n\tend\n\ttable.clear(connections)\nend)\nlocal delay, wait = 0.5, task.wait\nwhile running do\n\twait(delay)\nend\n",
+    "reject": false
+  },
+  {
+    "id": "game_config_table",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nreturn table.freeze({\n\tWeapons = { Sword = { Damage = 10, Delay = 0.5, delay = 1, wait = 2 }, [\"Long Bow\"] = { Damage = 20 } },\n\tPlaceIds = { Lobby = 1234567890 }, Icon = \"rbxassetid://1234567890\",\n\tText = [[Any player can wait here. game[\"over\"]!]],\n})\n",
+    "reject": false
+  },
+  {
+    "id": "game_studio_check",
+    "path": "src/server/Quest.luau",
+    "source": "--!strict\nlocal RunService = game:GetService(\"RunService\")\nif RunService:IsStudio() and game.PlaceId == 0 then\n\twarn(\"Unpublished place\", game.Name, game.JobId)\nend\nlocal folder = Instance.new(\"Folder\")\nfolder.Name = \"Cache\"\nfolder.Parent = workspace\nlocal tweenService = game:GetService(\"TweenService\")\ntweenService:Create(folder, TweenInfo.new(1), {}):Play()\n",
+    "reject": false
   }
 ]
